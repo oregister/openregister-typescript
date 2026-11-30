@@ -789,6 +789,11 @@ export namespace CompanyGetDetailsV1Response {
     authority_detail: Representation.AuthorityDetail | null;
 
     /**
+     * Date the current `authority` took effect. Null when `authority` is null.
+     */
+    authority_since: string | null;
+
+    /**
      * Date when this representative role ended (if applicable). Format: ISO 8601
      * (YYYY-MM-DD) Example: "2022-01-01"
      */

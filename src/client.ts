@@ -89,6 +89,7 @@ import {
 import { Usage, UsageGetCreditsV1Response } from './resources/usage';
 import {
   Transparenzregister,
+  TransparenzregisterListCredentialsV1Response,
   TransparenzregisterSetCredentialsV1Params,
 } from './resources/transparenzregister/transparenzregister';
 import { type Fetch } from './internal/builtin-types';
@@ -906,6 +907,7 @@ export declare namespace Openregister {
 
   export {
     Transparenzregister as Transparenzregister,
+    type TransparenzregisterListCredentialsV1Response as TransparenzregisterListCredentialsV1Response,
     type TransparenzregisterSetCredentialsV1Params as TransparenzregisterSetCredentialsV1Params,
   };
 

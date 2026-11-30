@@ -71,6 +71,7 @@ export {
 } from './search';
 export {
   Transparenzregister,
+  type TransparenzregisterListCredentialsV1Response,
   type TransparenzregisterSetCredentialsV1Params,
 } from './transparenzregister/transparenzregister';
 export { Usage, type UsageGetCreditsV1Response } from './usage';
