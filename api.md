@@ -99,8 +99,14 @@ Methods:
 
 # Transparenzregister
 
+Types:
+
+- <code><a href="./src/resources/transparenzregister/transparenzregister.ts">TransparenzregisterListCredentialsV1Response</a></code>
+
 Methods:
 
+- <code title="delete /v1/transparenzregister/credentials/{name}">client.transparenzregister.<a href="./src/resources/transparenzregister/transparenzregister.ts">deleteCredentialsV1</a>(name) -> void</code>
+- <code title="get /v1/transparenzregister/credentials">client.transparenzregister.<a href="./src/resources/transparenzregister/transparenzregister.ts">listCredentialsV1</a>() -> TransparenzregisterListCredentialsV1Response</code>
 - <code title="post /v1/transparenzregister/credentials">client.transparenzregister.<a href="./src/resources/transparenzregister/transparenzregister.ts">setCredentialsV1</a>({ ...params }) -> void</code>
 
 ## Extract

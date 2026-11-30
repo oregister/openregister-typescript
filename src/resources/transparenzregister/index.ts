@@ -15,4 +15,8 @@ export {
   type ExtractCreateV1Response,
   type ExtractCreateV1Params,
 } from './extract';
-export { Transparenzregister, type TransparenzregisterSetCredentialsV1Params } from './transparenzregister';
+export {
+  Transparenzregister,
+  type TransparenzregisterListCredentialsV1Response,
+  type TransparenzregisterSetCredentialsV1Params,
+} from './transparenzregister';

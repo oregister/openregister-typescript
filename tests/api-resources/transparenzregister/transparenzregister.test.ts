@@ -9,6 +9,30 @@ const client = new Openregister({
 
 describe('resource transparenzregister', () => {
   // Mock server tests are disabled
+  test.skip('deleteCredentialsV1', async () => {
+    const responsePromise = client.transparenzregister.deleteCredentialsV1('name');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('listCredentialsV1', async () => {
+    const responsePromise = client.transparenzregister.listCredentialsV1();
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
   test.skip('setCredentialsV1: only required params', async () => {
     const responsePromise = client.transparenzregister.setCredentialsV1({
       password: 'password',
