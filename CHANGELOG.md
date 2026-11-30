@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.11.0](https://github.com/oregister/openregister-typescript/compare/v4.10.0...v4.11.0) (2026-11-30)
+
+
+### Features
+
+* list and delete Transparenzregister credentials, add authority_since to representatives ([#64](https://github.com/oregister/openregister-typescript/issues/64)) ([c4b6ebb](https://github.com/oregister/openregister-typescript/commit/c4b6ebb282841f6ab0f5c5451f963c08cc9b1d00))
+
 ## [4.10.0](https://github.com/oregister/openregister-typescript/compare/v4.9.0...v4.10.0) (2026-11-05)
 
 
