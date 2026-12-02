@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.12.0](https://github.com/oregister/openregister-typescript/compare/v4.11.0...v4.12.0) (2026-12-02)
+
+
+### Features
+
+* add Transparenzregister jobs ([#66](https://github.com/oregister/openregister-typescript/issues/66)) ([70f0ec0](https://github.com/oregister/openregister-typescript/commit/70f0ec0b3c38a6530d9a674ba4a655e68ae15b21))
+
 ## [4.11.0](https://github.com/oregister/openregister-typescript/compare/v4.10.0...v4.11.0) (2026-11-30)
 
 
