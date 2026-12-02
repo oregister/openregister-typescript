@@ -25,6 +25,7 @@ describe('resource job', () => {
     const response = await client.job.createV1({
       company_id: 'company_id',
       type: 'company',
+      credential_name: 'credential_name',
       document_category: 'current_printout',
     });
   });

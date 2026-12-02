@@ -2,6 +2,7 @@
 
 import { APIResource } from '../core/resource';
 import * as CompanyAPI from './company';
+import * as ExtractAPI from './transparenzregister/extract';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
@@ -20,6 +21,12 @@ export class JobResource extends APIResource {
    *   `GET /v1/company/{company_id}/owners?realtime=true`.
    * - `document`: fetches one document, like `GET /v1/document`. Requires
    *   `document_category`.
+   * - `transparenzregister`: orders the company's Transparenzregister extract with
+   *   your stored credentials, like `POST /v1/transparenzregister/extracts` followed
+   *   by polling `GET /v1/transparenzregister/extracts/{extract_id}`. Takes
+   *   `credential_name` (default `default`); `sandbox` uses the Transparenzregister
+   *   test environment and its fixed test company. The Transparenzregister charges
+   *   its fee to your account when the documents are ordered.
    *
    * Follow a job either way, or both:
    *
@@ -32,7 +39,8 @@ export class JobResource extends APIResource {
    *
    * Jobs are available on paid plans. A completed job costs what the same request
    * with `realtime=true` costs: 20 credits for `company` and `owners`, 10 for
-   * `document`. Failed jobs and polling are free.
+   * `document`, and 25 for `transparenzregister` like an extract order (`sandbox`
+   * jobs are free). Failed jobs and polling are free.
    */
   createV1(body: JobCreateV1Params, options?: RequestOptions): APIPromise<Job> {
     return this._client.post('/v1/jobs', { body, ...options });
@@ -48,6 +56,9 @@ export class JobResource extends APIResource {
    *   `GET /v1/company/{company_id}`.
    * - `owners` jobs return `results.owners`, the same as
    *   `GET /v1/company/{company_id}/owners`.
+   * - `transparenzregister` jobs return `results.transparenzregister`, the same as
+   *   `GET /v1/transparenzregister/extracts/{extract_id}`; the extract stays
+   *   available there by its `id`.
    *
    * Results are returned for 12 hours after the job finished (`expires_at`); after
    * that, `results` is null and the regular endpoints serve the data.
@@ -84,11 +95,16 @@ export interface Job {
   /**
    * Why a failed job failed:
    *
-   * - `not_available`: the register holds no such document for this company.
-   * - `timeout`: the Handelsregister did not answer in time; try again later.
+   * - `not_available`: the register holds no such document for this company, or the
+   *   Transparenzregister has no entry for it.
+   * - `timeout`: the Handelsregister or the Transparenzregister did not answer in
+   *   time; try again later.
+   * - `forbidden`: the Transparenzregister rejected the credentials, or they were
+   *   deleted before the job used them.
+   * - `ambiguous`: several Transparenzregister entries matched the company.
    * - `internal_error`: any other failure.
    */
-  reason: 'not_available' | 'timeout' | 'internal_error' | null;
+  reason: 'not_available' | 'timeout' | 'forbidden' | 'ambiguous' | 'internal_error' | null;
 
   /**
    * The result of a completed job. Only the field of the job's type is set.
@@ -119,6 +135,12 @@ export namespace Job {
      * The refreshed owners of an `owners` job.
      */
     owners: CompanyAPI.CompanyGetOwnersV1Response | null;
+
+    /**
+     * Transparenzregister extract resource including processing state, parsed report,
+     * and downloadable documents.
+     */
+    transparenzregister: ExtractAPI.TransparenzregisterExtract | null;
   }
 
   export namespace Results {
@@ -146,7 +168,7 @@ export type JobDocumentCategory =
   | 'shareholder_list'
   | 'articles_of_association';
 
-export type JobType = 'company' | 'owners' | 'document';
+export type JobType = 'company' | 'owners' | 'document' | 'transparenzregister';
 
 export interface JobCreateV1Params {
   /**
@@ -155,6 +177,14 @@ export interface JobCreateV1Params {
   company_id: string;
 
   type: JobType;
+
+  /**
+   * Name of the stored Transparenzregister credentials a `transparenzregister` job
+   * orders with, as stored with `POST /v1/transparenzregister/credentials`. Defaults
+   * to `default`; `sandbox` uses the Transparenzregister test environment. Only
+   * allowed for `transparenzregister` jobs. Example: default
+   */
+  credential_name?: string;
 
   document_category?: JobDocumentCategory;
 }
