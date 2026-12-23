@@ -53,6 +53,16 @@ export class Search extends APIResource {
   ): APIPromise<SearchLookupCompanyByURLResponse> {
     return this._client.get('/v0/search/lookup', { query, ...options });
   }
+
+  /**
+   * Match a company
+   */
+  matchCompanyV1(
+    body: SearchMatchCompanyV1Params,
+    options?: RequestOptions,
+  ): APIPromise<SearchMatchCompanyV1Response> {
+    return this._client.post('/v1/resolve/company', { body, ...options });
+  }
 }
 
 /**
@@ -424,6 +434,28 @@ export interface SearchLookupCompanyByURLResponse {
   vat_id?: string;
 }
 
+export interface SearchMatchCompanyV1Response {
+  /**
+   * True when the first result is a confident, unambiguous match that can be
+   * accepted automatically.
+   */
+  resolved: boolean;
+
+  /**
+   * Candidate companies sorted by score, highest first.
+   */
+  results: Array<SearchMatchCompanyV1Response.Result>;
+}
+
+export namespace SearchMatchCompanyV1Response {
+  export interface Result extends SearchAPI.CompanySearchResponseItem {
+    /**
+     * How well the details you sent fit this company, between 0 and 1. Example: 0.96
+     */
+    score: number;
+  }
+}
+
 export interface SearchAutocompleteCompaniesV1Params {
   /**
    * Text search query to find companies by name. Example: "Descartes Technologies
@@ -681,6 +713,112 @@ export interface SearchLookupCompanyByURLParams {
   url: string;
 }
 
+export interface SearchMatchCompanyV1Params {
+  /**
+   * Address as known to you, as one line of text or as separate parts.
+   */
+  address?: SearchMatchCompanyV1Params.Address;
+
+  /**
+   * City of the registered seat (Sitz). Defaults to the address city. Example:
+   * "Hamburg"
+   */
+  city?: string;
+
+  /**
+   * Legal Entity Identifier. Example: "529900G3SW56SHYNPR95"
+   */
+  lei?: string;
+
+  /**
+   * Company name as known to you. Legal form suffixes and spelling variants are
+   * tolerated. Example: "Mueller Maschinenbau GmbH"
+   */
+  name?: string;
+
+  /**
+   * How results are returned.
+   */
+  options?: SearchMatchCompanyV1Params.Options;
+
+  /**
+   * Register information as known to you, as one line of text or as separate parts.
+   */
+  register?: SearchMatchCompanyV1Params.Register;
+
+  /**
+   * VAT identification number. Example: "DE123456789"
+   */
+  vat_id?: string;
+}
+
+export namespace SearchMatchCompanyV1Params {
+  /**
+   * Address as known to you, as one line of text or as separate parts.
+   */
+  export interface Address {
+    /**
+     * City or locality name. Example: "Berlin"
+     */
+    city?: string;
+
+    /**
+     * Street name and number. Example: "Musterstraße 1"
+     */
+    street?: string;
+
+    /**
+     * Address as one line, split into street, postal code and city. The separate parts
+     * below take precedence over what is parsed. Example: "Musterstraße 1, 10117
+     * Berlin"
+     */
+    text?: string;
+
+    /**
+     * Postal or ZIP code. Example: "10117"
+     */
+    zip?: string;
+  }
+
+  /**
+   * How results are returned.
+   */
+  export interface Options {
+    /**
+     * Maximum number of candidates to return. Defaults to 5, maximum 20.
+     */
+    limit?: number;
+  }
+
+  /**
+   * Register information as known to you, as one line of text or as separate parts.
+   */
+  export interface Register {
+    /**
+     * Court where the company is registered. Official names, common abbreviations and
+     * aliases are accepted. Example: "Charlottenburg" for "Berlin (Charlottenburg)"
+     */
+    court?: string;
+
+    /**
+     * Registration number in the company register. Leading zeros are ignored. Example:
+     * "267645"
+     */
+    number?: string;
+
+    /**
+     * Register reference as printed on documents. Example: "Amtsgericht München HRB
+     * 123456" or "HRB 1200 B"
+     */
+    text?: string;
+
+    /**
+     * Type of company register. Example: "HRB" for Commercial Register B
+     */
+    type?: SearchAPI.CompanyRegisterType;
+  }
+}
+
 export declare namespace Search {
   export {
     type CompanyLegalForm as CompanyLegalForm,
@@ -694,10 +832,12 @@ export declare namespace Search {
     type SearchFindInsolvenciesV1Response as SearchFindInsolvenciesV1Response,
     type SearchFindPersonV1Response as SearchFindPersonV1Response,
     type SearchLookupCompanyByURLResponse as SearchLookupCompanyByURLResponse,
+    type SearchMatchCompanyV1Response as SearchMatchCompanyV1Response,
     type SearchAutocompleteCompaniesV1Params as SearchAutocompleteCompaniesV1Params,
     type SearchFindCompaniesV1Params as SearchFindCompaniesV1Params,
     type SearchFindInsolvenciesV1Params as SearchFindInsolvenciesV1Params,
     type SearchFindPersonV1Params as SearchFindPersonV1Params,
     type SearchLookupCompanyByURLParams as SearchLookupCompanyByURLParams,
+    type SearchMatchCompanyV1Params as SearchMatchCompanyV1Params,
   };
 }

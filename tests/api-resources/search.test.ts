@@ -77,4 +77,16 @@ describe('resource search', () => {
   test.skip('lookupCompanyByURL: required and optional params', async () => {
     const response = await client.search.lookupCompanyByURL({ url: 'https://example.com' });
   });
+
+  // Mock server tests are disabled
+  test.skip('matchCompanyV1', async () => {
+    const responsePromise = client.search.matchCompanyV1({});
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
 });

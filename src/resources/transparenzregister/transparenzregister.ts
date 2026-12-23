@@ -26,10 +26,7 @@ export class Transparenzregister extends APIResource {
   extract: ExtractAPI.Extract = new ExtractAPI.Extract(this._client);
 
   /**
-   * Permanently delete a stored Transparenzregister credential set. The freed slot
-   * counts toward the account's credential limit again. Completed extracts stay
-   * retrievable. Polling an extract that is still processing under this name returns
-   * `409` until credentials are stored under the same name again.
+   * Delete Transparenzregister credentials
    */
   deleteCredentialsV1(name: string, options?: RequestOptions): APIPromise<void> {
     return this._client.delete(path`/v1/transparenzregister/credentials/${name}`, {
@@ -39,19 +36,14 @@ export class Transparenzregister extends APIResource {
   }
 
   /**
-   * List the Transparenzregister credential sets stored for this account, ordered by
-   * name. Passwords are never returned.
+   * List Transparenzregister credentials
    */
   listCredentialsV1(options?: RequestOptions): APIPromise<TransparenzregisterListCredentialsV1Response> {
     return this._client.get('/v1/transparenzregister/credentials', options);
   }
 
   /**
-   * Store username and password credentials for accessing the Transparenzregister
-   * API. These credentials will be used for subsequent requests to retrieve company
-   * documents. Credential names are user-scoped; the reserved name `sandbox` cannot
-   * be used. Credentials are validated against Transparenzregister before they are
-   * persisted.
+   * Store Transparenzregister credentials
    */
   setCredentialsV1(
     body: TransparenzregisterSetCredentialsV1Params,
@@ -105,11 +97,8 @@ export interface TransparenzregisterSetCredentialsV1Params {
   username: string;
 
   /**
-   * Name to identify this set of credentials. Allows storing multiple
-   * Transparenzregister credentials per user (e.g., for different accounts or
-   * clients). Defaults to 'default' if not provided. Cannot be `sandbox` because
-   * that name is reserved for test-mode extracts. Letters, digits, `_` and `-` only,
-   * at most 64 characters. Example: "client_a"
+   * Name of this credential set. Letters, digits, `_` and `-` only, at most 64
+   * characters; `sandbox` is reserved. Example: "client_a"
    */
   name?: string;
 }

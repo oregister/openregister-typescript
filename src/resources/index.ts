@@ -63,11 +63,13 @@ export {
   type SearchFindInsolvenciesV1Response,
   type SearchFindPersonV1Response,
   type SearchLookupCompanyByURLResponse,
+  type SearchMatchCompanyV1Response,
   type SearchAutocompleteCompaniesV1Params,
   type SearchFindCompaniesV1Params,
   type SearchFindInsolvenciesV1Params,
   type SearchFindPersonV1Params,
   type SearchLookupCompanyByURLParams,
+  type SearchMatchCompanyV1Params,
 } from './search';
 export {
   Transparenzregister,

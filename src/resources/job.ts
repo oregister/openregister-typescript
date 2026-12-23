@@ -9,59 +9,14 @@ import { path } from '../internal/utils/path';
 
 export class JobResource extends APIResource {
   /**
-   * Start a realtime request without waiting for it. The request returns at once
-   * with a pending job. Use this instead of `realtime=true` when your client cannot
-   * keep a request open for the minutes the Handelsregister may take.
-   *
-   * Job types:
-   *
-   * - `company`: refreshes the company from the Handelsregister, like
-   *   `GET /v1/company/{company_id}?realtime=true`.
-   * - `owners`: refreshes the company's owners, like
-   *   `GET /v1/company/{company_id}/owners?realtime=true`.
-   * - `document`: fetches one document, like `GET /v1/document`. Requires
-   *   `document_category`.
-   * - `transparenzregister`: orders the company's Transparenzregister extract with
-   *   your stored credentials, like `POST /v1/transparenzregister/extracts` followed
-   *   by polling `GET /v1/transparenzregister/extracts/{extract_id}`. Takes
-   *   `credential_name` (default `default`); `sandbox` uses the Transparenzregister
-   *   test environment and its fixed test company. The Transparenzregister charges
-   *   its fee to your account when the documents are ordered.
-   *
-   * Follow a job either way, or both:
-   *
-   * - Poll `GET /v1/jobs/{job_id}` until `status` is `completed` or `failed`. A
-   *   completed job carries its result in `results`: the document for a `document`
-   *   job, the company or its owners for a `company` or `owners` job.
-   * - Configure a webhook endpoint: when the job finishes, OpenRegister sends a
-   *   `job.completed` or `job.failed` webhook to it. The job can be polled all the
-   *   same.
-   *
-   * Jobs are available on paid plans. A completed job costs what the same request
-   * with `realtime=true` costs: 20 credits for `company` and `owners`, 10 for
-   * `document`, and 25 for `transparenzregister` like an extract order (`sandbox`
-   * jobs are free). Failed jobs and polling are free.
+   * Start a job
    */
   createV1(body: JobCreateV1Params, options?: RequestOptions): APIPromise<Job> {
     return this._client.post('/v1/jobs', { body, ...options });
   }
 
   /**
-   * Get a job's status and, once it completed, its result in `results`. Polling is
-   * free.
-   *
-   * - `document` jobs return `results.document` with a download URL, presigned again
-   *   on every read.
-   * - `company` jobs return `results.company`, the same as
-   *   `GET /v1/company/{company_id}`.
-   * - `owners` jobs return `results.owners`, the same as
-   *   `GET /v1/company/{company_id}/owners`.
-   * - `transparenzregister` jobs return `results.transparenzregister`, the same as
-   *   `GET /v1/transparenzregister/extracts/{extract_id}`; the extract stays
-   *   available there by its `id`.
-   *
-   * Results are returned for 12 hours after the job finished (`expires_at`); after
-   * that, `results` is null and the regular endpoints serve the data.
+   * Get a job
    */
   getV1(jobID: string, options?: RequestOptions): APIPromise<Job> {
     return this._client.get(path`/v1/jobs/${jobID}`, options);
@@ -93,16 +48,8 @@ export interface Job {
   finished_at: string | null;
 
   /**
-   * Why a failed job failed:
-   *
-   * - `not_available`: the register holds no such document for this company, or the
-   *   Transparenzregister has no entry for it.
-   * - `timeout`: the Handelsregister or the Transparenzregister did not answer in
-   *   time; try again later.
-   * - `forbidden`: the Transparenzregister rejected the credentials, or they were
-   *   deleted before the job used them.
-   * - `ambiguous`: several Transparenzregister entries matched the company.
-   * - `internal_error`: any other failure.
+   * Why a failed job failed: `not_available`, `timeout`, `forbidden`, `ambiguous` or
+   * `internal_error`.
    */
   reason: 'not_available' | 'timeout' | 'forbidden' | 'ambiguous' | 'internal_error' | null;
 
@@ -179,10 +126,8 @@ export interface JobCreateV1Params {
   type: JobType;
 
   /**
-   * Name of the stored Transparenzregister credentials a `transparenzregister` job
-   * orders with, as stored with `POST /v1/transparenzregister/credentials`. Defaults
-   * to `default`; `sandbox` uses the Transparenzregister test environment. Only
-   * allowed for `transparenzregister` jobs. Example: default
+   * Name of the stored Transparenzregister credentials to use. Only allowed for
+   * `transparenzregister` jobs. Example: default
    */
   credential_name?: string;
 

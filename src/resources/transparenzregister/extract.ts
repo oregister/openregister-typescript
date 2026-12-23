@@ -8,23 +8,7 @@ import { path } from '../../internal/utils/path';
 
 export class Extract extends APIResource {
   /**
-   * Submit a Transparenzregister extract request and return an extract resource with
-   * processing status.
-   *
-   * Sandbox integration testing (recommended for all non-production testing):
-   *
-   * - Send `X-Credential-Name: sandbox`.
-   * - Do not send `company_id` (an empty body `{}` is valid).
-   * - OpenRegister uses the Transparenzregister test environment and built-in test
-   *   authentication.
-   * - The request is submitted with the fixed test EKRN `DE727032388716`.
-   * - The response has `company_id: null`.
-   *
-   * Production usage:
-   *
-   * - Always set `X-Credential-Name` to `default` or another stored credential name.
-   * - `company_id` is required and must resolve to exactly one Transparenzregister
-   *   legal entity.
+   * Submit Transparenzregister extract request
    */
   createV1(params: ExtractCreateV1Params, options?: RequestOptions): APIPromise<ExtractCreateV1Response> {
     const { 'X-Credential-Name': xCredentialName, ...body } = params;
@@ -39,13 +23,7 @@ export class Extract extends APIResource {
   }
 
   /**
-   * Get the results of a Transparenzregister extract request. This endpoint handles
-   * all internal complexity including polling request status, selecting all
-   * available documents, creating Transparenzregister baskets, and returning
-   * download URLs when ready. If the request is still processing, it will return a
-   * pending status. Polling reuses the credential mode stored on the extract at
-   * create time. Sandbox extracts keep using the Transparenzregister test client
-   * automatically; no credential header is accepted on this endpoint.
+   * Get Transparenzregister extract
    */
   getV1(extractID: string, options?: RequestOptions): APIPromise<TransparenzregisterExtract> {
     return this._client.get(path`/v1/transparenzregister/extracts/${extractID}`, options);
@@ -237,10 +215,7 @@ export interface TransparenzregisterValidityPoint {
 }
 
 /**
- * Response from creating a Transparenzregister extract. Only fields known at
- * creation time are present. Poll
- * `GET /v1/transparenzregister/extracts/{extract_id}` to retrieve report and
- * documents.
+ * Response from ordering a Transparenzregister extract.
  */
 export interface ExtractCreateV1Response {
   /**
@@ -280,13 +255,8 @@ export interface ExtractCreateV1Params {
   company_id?: string;
 
   /**
-   * Header param: Name identifying which credentials to use. Always send this header
-   * in production (typically `default` or another stored name). Reserved values:
-   *
-   * - default: use persisted default credentials for the current user.
-   * - sandbox: use OpenRegister's built-in Transparenzregister test client, test
-   *   authentication, and fixed test EKRN. Any other value selects persisted
-   *   credentials with the same name for the current user. Example: "client_a"
+   * Header param: Name of the stored credentials to use (`default` if you stored
+   * them without a name). Use `sandbox` for test extracts.
    */
   'X-Credential-Name'?: string;
 }
