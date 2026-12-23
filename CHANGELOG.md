@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.13.0](https://github.com/oregister/openregister-typescript/compare/v4.12.0...v4.13.0) (2026-12-23)
+
+
+### Features
+
+* add company matching ([#68](https://github.com/oregister/openregister-typescript/issues/68)) ([64c99db](https://github.com/oregister/openregister-typescript/commit/64c99db9a6a6056a9dbfef644b9f2cc31b8c88c5))
+
 ## [4.12.0](https://github.com/oregister/openregister-typescript/compare/v4.11.0...v4.12.0) (2026-12-02)
 
 
