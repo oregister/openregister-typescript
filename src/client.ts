@@ -84,6 +84,8 @@ import {
   SearchFindPersonV1Response,
   SearchLookupCompanyByURLParams,
   SearchLookupCompanyByURLResponse,
+  SearchMatchCompanyV1Params,
+  SearchMatchCompanyV1Response,
   SearchRequestPagination,
 } from './resources/search';
 import { Usage, UsageGetCreditsV1Response } from './resources/usage';
@@ -849,11 +851,13 @@ export declare namespace Openregister {
     type SearchFindInsolvenciesV1Response as SearchFindInsolvenciesV1Response,
     type SearchFindPersonV1Response as SearchFindPersonV1Response,
     type SearchLookupCompanyByURLResponse as SearchLookupCompanyByURLResponse,
+    type SearchMatchCompanyV1Response as SearchMatchCompanyV1Response,
     type SearchAutocompleteCompaniesV1Params as SearchAutocompleteCompaniesV1Params,
     type SearchFindCompaniesV1Params as SearchFindCompaniesV1Params,
     type SearchFindInsolvenciesV1Params as SearchFindInsolvenciesV1Params,
     type SearchFindPersonV1Params as SearchFindPersonV1Params,
     type SearchLookupCompanyByURLParams as SearchLookupCompanyByURLParams,
+    type SearchMatchCompanyV1Params as SearchMatchCompanyV1Params,
   };
 
   export {

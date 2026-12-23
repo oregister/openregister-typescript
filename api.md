@@ -13,6 +13,7 @@ Types:
 - <code><a href="./src/resources/search.ts">SearchFindInsolvenciesV1Response</a></code>
 - <code><a href="./src/resources/search.ts">SearchFindPersonV1Response</a></code>
 - <code><a href="./src/resources/search.ts">SearchLookupCompanyByURLResponse</a></code>
+- <code><a href="./src/resources/search.ts">SearchMatchCompanyV1Response</a></code>
 
 Methods:
 
@@ -21,6 +22,7 @@ Methods:
 - <code title="post /v1/search/insolvency">client.search.<a href="./src/resources/search.ts">findInsolvenciesV1</a>({ ...params }) -> SearchFindInsolvenciesV1Response</code>
 - <code title="post /v1/search/person">client.search.<a href="./src/resources/search.ts">findPersonV1</a>({ ...params }) -> SearchFindPersonV1Response</code>
 - <code title="get /v0/search/lookup">client.search.<a href="./src/resources/search.ts">lookupCompanyByURL</a>({ ...params }) -> SearchLookupCompanyByURLResponse</code>
+- <code title="post /v1/resolve/company">client.search.<a href="./src/resources/search.ts">matchCompanyV1</a>({ ...params }) -> SearchMatchCompanyV1Response</code>
 
 # Company
 
